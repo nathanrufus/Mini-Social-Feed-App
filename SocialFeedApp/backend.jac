@@ -13,7 +13,9 @@ edge like{}
 
 walker create_post {
     has content: str;
-
+     obj __specs__ {
+        static has auth: bool = False;
+    }
     can run with User entry {
         new_post = here ++> Post(content=self.content);
         report new_post;
